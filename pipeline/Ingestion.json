@@ -61,7 +61,7 @@
 						{
 							"type": "Query",
 							"text": {
-								"value": "Select count(*) as total_rows from @{pipeline().parameters.schema}.@{pipeline().parameters.table}\nWHERE last_updated > '@{activity('last_ingestion').output.value[0].cdc_timestamp}'",
+								"value": "Select count(*) as total_rows from @{pipeline().parameters.schema}.@{pipeline().parameters.table}\nWHERE last_updated > '@{if(empty(pipeline().parameters.backdate),activity('last_ingestion').output.value[0].cdc_timestamp,pipeline().parameters.backdate)}'\n\n",
 								"type": "Expression"
 							}
 						}
@@ -103,7 +103,7 @@
 								"source": {
 									"type": "AzureSqlSource",
 									"sqlReaderQuery": {
-										"value": "Select * from @{pipeline().parameters.schema}.@{pipeline().parameters.table}\nWHERE last_updated > '@{activity('last_ingestion').output.value[0].cdc_timestamp}'",
+										"value": "Select * from @{pipeline().parameters.schema}.@{pipeline().parameters.table}\nWHERE last_updated > '@{if(empty(pipeline().parameters.backdate),activity('last_ingestion').output.value[0].cdc_timestamp,pipeline().parameters.backdate)}'",
 										"type": "Expression"
 									},
 									"queryTimeout": "02:00:00",
@@ -253,6 +253,9 @@
 			"table": {
 				"type": "string",
 				"defaultValue": "Orders"
+			},
+			"backdate": {
+				"type": "string"
 			}
 		},
 		"annotations": []
