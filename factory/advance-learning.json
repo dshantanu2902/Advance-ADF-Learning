@@ -1,0 +1,16 @@
+{
+	"name": "advance-learning",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "eastus",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "76af46ba-5b8f-4a4c-a4bc-9167d9b4f885",
+		"tenantId": "b9d7eb61-372f-4226-98fa-ed989050bb03"
+	}
+}
