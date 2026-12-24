@@ -146,7 +146,7 @@
 							"type": "Copy",
 							"dependsOn": [
 								{
-									"activity": "get updated time stamp",
+									"activity": "MaxCDC",
 									"dependencyConditions": [
 										"Succeeded"
 									]
@@ -163,10 +163,15 @@
 							"typeProperties": {
 								"source": {
 									"type": "JsonSource",
-									"additionalColumns": {
-										"type": "Expression",
-										"value": "@activity('get updated time stamp').output.resultSets[0].rows[0].cdc_timestamp"
-									},
+									"additionalColumns": [
+										{
+											"name": "cdc_timestamp",
+											"value": {
+												"value": "@activity('MaxCDC').output.resultSets[0].rows[0].cdc_timestamp",
+												"type": "Expression"
+											}
+										}
+									],
 									"storeSettings": {
 										"type": "AzureBlobFSReadSettings",
 										"recursive": true,
@@ -201,7 +206,7 @@
 							]
 						},
 						{
-							"name": "get updated time stamp",
+							"name": "MaxCDC",
 							"type": "Script",
 							"dependsOn": [
 								{
